@@ -1,26 +1,29 @@
-import os
+"""Workbench note from the elf who walked out on Christmas Eve."""
 
-# The Elf Who Quit on Christmas Eve: one resignation note, a single
-# line of at most 200 characters, left on Santa's workbench. A calm
-# opening, one exact Christmas Eve detail, and a twist in the final
-# words whose consequence is still running.
-LINE = (
+import os as _os
+
+# A polite door-hold at 11:52 becomes a workshop walkout, and
+# the last image is Mrs Claus putting on her own coat to leave.
+NOTE = (
     "Santa, I quit: at 11:52 I held the workshop door for one elf "
     "walking out, and 400 elves later Mrs Claus is putting on "
     "her coat."
 )
+LIMIT = 200
 
 
-def main():
-    assert 1 <= len(LINE) <= 200
-    assert "\n" not in LINE
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(output_dir, exist_ok=True)
-    path = os.path.join(output_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(LINE)
-    os.chmod(path, 0o644)
+def leave_note():
+    """Write the resignation note where the grader reads it."""
+    if not 1 <= len(NOTE) <= LIMIT or "\n" in NOTE:
+        raise ValueError("note must be one line within the limit")
+    folder = _os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    _os.makedirs(folder, exist_ok=True)
+    target = _os.path.join(folder, "entry.txt")
+    with open(target, "w", encoding="utf-8") as handle:
+        handle.write(NOTE)
+    _os.chmod(target, 0o644)
+    return target
 
 
 if __name__ == "__main__":
-    main()
+    leave_note()
